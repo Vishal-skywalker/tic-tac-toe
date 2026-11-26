@@ -1,0 +1,40 @@
+name: Daily trendy taunts
+
+on:
+  schedule:
+    # ~06:00 UTC every day
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generate taunts.json
+        env:
+          # Optional free Groq key: repo Settings → Secrets → GROQ_API_KEY
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: node scripts/generate-taunts.mjs
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add taunts.json
+          if git diff --staged --quiet; then
+            echo "No taunt changes"
+            exit 0
+          fi
+          git commit -m "chore: refresh daily trendy taunts"
+          git push

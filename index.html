@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <script src="index.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+    <title>Tic-Tac-Toe</title>
+</head>
+<body>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Toggle theme">
+        <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true"></span>
+        <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true"></span>
+    </button>
+
+    <main class="app">
+        <header class="header">
+            <h1 class="brand">Tic-Tac-Toe</h1>
+            <div class="mode-switch" role="group" aria-label="Game mode">
+                <button type="button" class="mode-switch__btn is-active" id="mode-cpu" data-mode="cpu">vs Computer</button>
+                <button type="button" class="mode-switch__btn" id="mode-pvp" data-mode="pvp">2 Players</button>
+            </div>
+            <p class="status" id="status">Your turn — place an X</p>
+        </header>
+
+        <div class="stage">
+            <div class="hourglass" id="hourglass" aria-hidden="true" hidden>
+                <div class="hourglass__frame">
+                    <div class="hourglass__glass">
+                        <span class="hourglass__sand hourglass__sand--top"></span>
+                        <span class="hourglass__stream"></span>
+                        <span class="hourglass__sand hourglass__sand--bottom"></span>
+                    </div>
+                </div>
+                <p class="hourglass__label">Thinking…</p>
+            </div>
+            <div class="board" id="board" role="grid" aria-label="Tic tac toe board"></div>
+        </div>
+
+        <button type="button" class="restart" id="restart">Play again</button>
+    </main>
+</body>
+</html>
