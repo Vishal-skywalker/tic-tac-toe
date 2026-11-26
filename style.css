@@ -234,6 +234,36 @@ html[data-theme="dark"] .theme-toggle__icon--moon {
     text-align: center;
 }
 
+.tagline {
+    margin: 0.45rem 0 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--muted);
+    max-width: 23rem;
+}
+
+.seo-copy {
+    margin-top: 0.5rem;
+    max-width: 22rem;
+    text-align: center;
+    color: var(--muted);
+}
+
+.seo-copy h2 {
+    margin: 0 0 0.45rem;
+    font-family: "Syne", sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+}
+
+.seo-copy p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.45;
+}
+
 .brand {
     margin: 0;
     font-family: "Syne", sans-serif;

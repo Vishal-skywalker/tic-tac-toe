@@ -3,12 +3,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Tic-Tac-Toe Online — Play vs Computer or 2 Players</title>
+    <meta name="description" content="Play free tic-tac-toe online in your browser. Challenge a smart computer or a friend in 2-player mode. Fast, mobile-friendly, dark mode, no download.">
+    <meta name="keywords" content="tic tac toe, tic-tac-toe online, play tic tac toe, free tic tac toe, vs computer, 2 player game">
+    <meta name="author" content="Vishal">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#1a2332">
+    <link rel="canonical" href="https://vishal-skywalker.github.io/tic-tac-toe/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Tic-Tac-Toe">
+    <meta property="og:title" content="Free Tic-Tac-Toe Online — Play vs Computer or 2 Players">
+    <meta property="og:description" content="Play free tic-tac-toe in your browser. Beat the computer or play with a friend. Mobile-friendly with dark mode.">
+    <meta property="og:url" content="https://vishal-skywalker.github.io/tic-tac-toe/">
+    <meta property="og:image" content="https://vishal-skywalker.github.io/tic-tac-toe/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Free online Tic-Tac-Toe game board">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Tic-Tac-Toe Online">
+    <meta name="twitter:description" content="Play free tic-tac-toe vs computer or a friend. No download required.">
+    <meta name="twitter:image" content="https://vishal-skywalker.github.io/tic-tac-toe/og.png">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a2332'/%3E%3Cpath d='M18 18l28 28M46 18L18 46' stroke='%23e85d4c' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E" type="image/svg+xml">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
     <script src="index.js" defer></script>
     <link rel="stylesheet" href="style.css">
-    <title>Tic-Tac-Toe</title>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Tic-Tac-Toe Online",
+      "url": "https://vishal-skywalker.github.io/tic-tac-toe/",
+      "description": "Free browser tic-tac-toe game with vs computer and 2-player modes.",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "image": "https://vishal-skywalker.github.io/tic-tac-toe/og.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "genre": "Board game",
+      "inLanguage": "en"
+    }
+    </script>
 </head>
 <body>
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Toggle theme">
@@ -19,6 +67,7 @@
     <main class="app">
         <header class="header">
             <h1 class="brand">Tic-Tac-Toe</h1>
+            <p class="tagline">Free online tic-tac-toe — play vs computer or a friend</p>
             <div class="mode-switch" role="group" aria-label="Game mode">
                 <button type="button" class="mode-switch__btn is-active" id="mode-cpu" data-mode="cpu">vs Computer</button>
                 <button type="button" class="mode-switch__btn" id="mode-pvp" data-mode="pvp">2 Players</button>
@@ -41,6 +90,16 @@
         </div>
 
         <button type="button" class="restart" id="restart">Play again</button>
+
+        <section class="seo-copy" aria-label="About this game">
+            <h2>Play tic-tac-toe online for free</h2>
+            <p>
+                This free tic-tac-toe game runs in your browser on phone or desktop.
+                Choose <strong>vs Computer</strong> for a minimax AI opponent, or
+                <strong>2 Players</strong> for local multiplayer. Includes dark mode
+                and works without installs or sign-up.
+            </p>
+        </section>
     </main>
 </body>
 </html>
