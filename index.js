@@ -35,6 +35,7 @@ const HUMAN_PLAYER = 'X';
 const PLAYER_O = 'O';
 const THINK_MS = 2000;
 const MODE_KEY = 'ttt-mode';
+const AI_SOFT_MISTAKE_CHANCE = 0.28;
 
 function minMax(board, isMaximizing) {
     const aiWinScore = 10;
@@ -91,26 +92,96 @@ function isBoardFull(board) {
     return true;
 }
 
-function findBestMove(board) {
-    board = JSON.parse(JSON.stringify(board));
-    let bestScore = -Infinity;
-    let bestMove = null;
+function countFilled(board) {
+    let n = 0;
+    for (let i = 0; i < 3; i++) {
+        for (let j = 0; j < 3; j++) {
+            if (board[i][j] !== '') n += 1;
+        }
+    }
+    return n;
+}
 
+function isEdgeCell(i, j) {
+    return (i === 1 && j !== 1) || (j === 1 && i !== 1);
+}
+
+function pickRandom(moves) {
+    return moves[Math.floor(Math.random() * moves.length)];
+}
+
+function cellsWherePlayerWinsNow(board, player) {
+    const wins = [];
+    for (let i = 0; i < 3; i++) {
+        for (let j = 0; j < 3; j++) {
+            if (board[i][j] !== '') continue;
+            board[i][j] = player;
+            const won = isWon(board, player).isWon;
+            board[i][j] = '';
+            if (won) wins.push({ i, j });
+        }
+    }
+    return wins;
+}
+
+function leavesImmediateHumanWin(board, move) {
+    board[move.i][move.j] = AI_PLAYER;
+    const humanWins = cellsWherePlayerWinsNow(board, HUMAN_PLAYER);
+    board[move.i][move.j] = '';
+    return humanWins.length > 0;
+}
+
+function findBestMove(board) {
+    const live = board;
+    board = JSON.parse(JSON.stringify(board));
+
+    // 1) Always finish if we can win now.
+    const instantWins = cellsWherePlayerWinsNow(board, AI_PLAYER);
+    if (instantWins.length) return pickRandom(instantWins);
+
+    // 2) Always block if human can win next.
+    const mustBlock = cellsWherePlayerWinsNow(board, HUMAN_PLAYER);
+    if (mustBlock.length) return pickRandom(mustBlock);
+
+    const scored = [];
     for (let i = 0; i < 3; i++) {
         for (let j = 0; j < 3; j++) {
             if (board[i][j] === '') {
                 board[i][j] = AI_PLAYER;
                 const score = minMax(board, false);
                 board[i][j] = '';
-
-                if (score > bestScore) {
-                    bestScore = score;
-                    bestMove = { i, j };
-                }
+                scored.push({ i, j, score });
             }
         }
     }
-    return bestMove;
+
+    if (!scored.length) return null;
+
+    scored.sort((a, b) => b.score - a.score);
+    const bestScore = scored[0].score;
+    const bestMoves = scored.filter((m) => m.score === bestScore);
+    const filled = countFilled(live);
+
+    // Soft slip: never hang an instant loss, but allow moves that a sharp
+    // human can punish (forks / bad shape). Previously slips often no-oped
+    // because every opening scores a draw under perfect play.
+    if (filled <= 7 && Math.random() < AI_SOFT_MISTAKE_CHANCE) {
+        const safe = scored.filter((m) => !leavesImmediateHumanWin(board, m));
+        const worse = safe.filter((m) => m.score < bestScore);
+        if (worse.length) {
+            return pickRandom(worse);
+        }
+
+        // All moves "equal" on paper — still play awkward shape (edges),
+        // which opens real chances if you keep the pressure.
+        const edges = safe.filter((m) => isEdgeCell(m.i, m.j));
+        if (edges.length) return pickRandom(edges);
+
+        const nonCenter = safe.filter((m) => !(m.i === 1 && m.j === 1));
+        if (nonCenter.length) return pickRandom(nonCenter);
+    }
+
+    return pickRandom(bestMoves);
 }
 
 function emptyBoard() {
