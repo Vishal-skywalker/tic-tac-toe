@@ -4,8 +4,5 @@
   "type": "module",
   "scripts": {
     "taunts": "node scripts/generate-taunts.mjs"
-  },
-  "dependencies": {
-    "dotenv": "^18.0.10"
   }
 }

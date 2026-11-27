@@ -7,13 +7,9 @@
  *   - Google News tech RSS
  * Optional: GROQ_API_KEY for nicer LLM lines
  */
-import { createRequire } from 'node:module';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-
-const require = createRequire(import.meta.url);
-require('dotenv').config();
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_PATH = join(__dirname, '..', 'taunts.json');
@@ -288,7 +284,7 @@ async function main() {
   console.log(
     groqKey
       ? `GROQ_API_KEY detected (${groqKey.length} chars)`
-      : 'GROQ_API_KEY missing — put it in .env as GROQ_API_KEY=...'
+      : 'GROQ_API_KEY missing — set env var or GitHub Actions secret'
   );
 
   if (groqKey && trends.length) {
